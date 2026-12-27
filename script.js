@@ -76,7 +76,7 @@
 
   // Scroll: progress bar, back to top, active nav, breadcrumbs
   const bar = $('#progress'), top = $('.top'), crumbs = $('#crumbs');
-  const secs = $$('section'), projs = $$('.project, .compact'), links = $$('.menu > li > a');
+  const secs = $$('section'), links = $$('.menu > li > a');
   top.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
   let last = '';
   const update = () => {
@@ -84,11 +84,11 @@
     bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
     top.classList.toggle('show', y > 700);
     const at = list => list.filter(s => { const r = s.getBoundingClientRect(); return r.top <= 160 && r.bottom > 160; })[0];
-    const sec = at(secs), pr = at(projs);
+    const atEnd = y + innerHeight >= document.documentElement.scrollHeight - 4;
+    const sec = atEnd ? secs[secs.length - 1] : at(secs);
     links.forEach(a => a.classList.toggle('on', !!sec && a.getAttribute('href') === '#' + sec.id));
     const trail = [['Home', '#top']];
     if (sec) trail.push([sec.dataset.crumb, '#' + sec.id]);
-    if (sec && sec.id === 'projects' && pr) trail.push([pr.dataset.crumb, '#' + pr.id]);
     const key = trail.map(t => t[0]).join('|');
     if (key === last) return;
     last = key;
