@@ -83,8 +83,7 @@
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
     top.classList.toggle('show', y > 700);
-    const probe = y + 160;
-    const at = list => list.filter(s => s.offsetTop <= probe && s.offsetTop + s.offsetHeight > probe)[0];
+    const at = list => list.filter(s => { const r = s.getBoundingClientRect(); return r.top <= 160 && r.bottom > 160; })[0];
     const sec = at(secs), pr = at(projs);
     links.forEach(a => a.classList.toggle('on', !!sec && a.getAttribute('href') === '#' + sec.id));
     const trail = [['Home', '#top']];
